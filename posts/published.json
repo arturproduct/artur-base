@@ -620,5 +620,15 @@
     "chat": "266040186",
     "date": "2026-11-28 16:14",
     "media_version": 1
+  },
+  "solar2:main": {
+    "id": "solar2",
+    "to": "main",
+    "message_id": 402,
+    "url": "https://t.me/arturproduct1/402",
+    "chat": "@arturproduct1",
+    "date": "2026-11-30 04:42",
+    "media_version": 1,
+    "comments_url": "https://t.me/c/2336097706/1000000?thread=450"
   }
 }
