@@ -639,5 +639,15 @@
     "chat": "266040186",
     "date": "2026-12-02 05:59",
     "media_version": 1
+  },
+  "chompshop:main": {
+    "id": "chompshop",
+    "to": "main",
+    "message_id": 403,
+    "url": "https://t.me/arturproduct1/403",
+    "chat": "@arturproduct1",
+    "date": "2026-12-02 06:14",
+    "media_version": 1,
+    "comments_url": "https://t.me/c/2336097706/1000000?thread=451"
   }
 }
