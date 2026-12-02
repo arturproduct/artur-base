@@ -630,5 +630,14 @@
     "date": "2026-11-30 04:42",
     "media_version": 1,
     "comments_url": "https://t.me/c/2336097706/1000000?thread=450"
+  },
+  "chompshop:test": {
+    "id": "chompshop",
+    "to": "test",
+    "message_id": 80,
+    "url": "https://t.me/adamasenberg/80",
+    "chat": "266040186",
+    "date": "2026-12-02 05:59",
+    "media_version": 1
   }
 }
