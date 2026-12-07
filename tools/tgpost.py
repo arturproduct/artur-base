@@ -19,6 +19,8 @@
   FORCE         true = отправить, даже если этот пост в этот канал уже уходил
 
 Голосовое: "media" — файл .ogg (кодек opus), "kind": "voice". Ответом на вышедший пост: "reply_to": "<id того поста>".
+Только текст, без картинки: "kind": "text", текст в "text" (до 4096 символов); превью ссылок выключено,
+включить — "link_preview": true.
 
 Повторный запуск с POST=<id> и TO=main (без FORCE) пост заново не отправляет, а чинит уже вышедший:
   • добавляет кнопку комментариев, если её нет;
@@ -109,9 +111,13 @@ def send(post, target, published=None):
     if not chat:
         print(f"  пропуск: не задан канал для «{target}» (переменная {'CHANNEL' if target == 'main' else 'TEST_CHANNEL'})")
         return None
-    path, kind, media = media_file(post)
-    method, field = {"photo": ("sendPhoto", "photo"), "video": ("sendVideo", "video"), "animation": ("sendAnimation", "animation"),
-                     "voice": ("sendVoice", "voice"), "audio": ("sendAudio", "audio")}[kind]
+    if post.get("kind") == "text":
+        path, kind, media = None, "text", None
+        method, field = "sendMessage", None
+    else:
+        path, kind, media = media_file(post)
+        method, field = {"photo": ("sendPhoto", "photo"), "video": ("sendVideo", "video"), "animation": ("sendAnimation", "animation"),
+                         "voice": ("sendVoice", "voice"), "audio": ("sendAudio", "audio")}[kind]
     fields = {
         "chat_id": chat,
         "caption": post.get("caption", ""),
@@ -121,6 +127,11 @@ def send(post, target, published=None):
     }
     if kind in ("video", "animation"):
         fields["supports_streaming"] = True
+    if kind == "text":
+        # пост только текстом: текст целиком в "text", превью ссылок выключено (если не "link_preview": true)
+        fields["text"] = post.get("text") or fields.pop("caption")
+        fields.pop("caption", None)
+        fields["link_preview_options"] = {"is_disabled": not post.get("link_preview", False)}
     # ответ на другой пост: "reply_to": "<id поста>" — берём номер сообщения из published.json для того же канала
     reply = post.get("reply_to")
     if reply and published:
@@ -129,10 +140,12 @@ def send(post, target, published=None):
             fields["reply_parameters"] = {"message_id": prev["message_id"], "allow_sending_without_reply": True}
         else:
             print(f"  ответ: пост «{reply}» в «{target}» не найден, отправляю без ответа")
-    with open(path, "rb") as f:
-        data = f.read()
+    data = b""
+    if path:
+        with open(path, "rb") as f:
+            data = f.read()
     try:
-        result = api(method, fields, {field: (os.path.basename(media), data)}, fatal=False)
+        result = api(method, fields, {field: (os.path.basename(media), data)} if path else None, fatal=False)
     except TgError as e:
         # у получателя запрещены голосовые (настройка конфиденциальности) — превью отправляем аудиофайлом
         if kind == "voice" and "VOICE_MESSAGES_FORBIDDEN" in str(e):
