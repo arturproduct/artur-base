@@ -658,5 +658,14 @@
     "chat": "266040186",
     "date": "2026-12-07 06:26",
     "media_version": 1
+  },
+  "nex3:test": {
+    "id": "nex3",
+    "to": "test",
+    "message_id": 88,
+    "url": "https://t.me/adamasenberg/88",
+    "chat": "266040186",
+    "date": "2026-12-07 07:12",
+    "media_version": 1
   }
 }
