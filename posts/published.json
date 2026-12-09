@@ -667,5 +667,14 @@
     "chat": "266040186",
     "date": "2026-12-07 07:12",
     "media_version": 1
+  },
+  "nex3:main": {
+    "id": "nex3",
+    "to": "main",
+    "message_id": 404,
+    "url": "https://t.me/arturproduct1/404",
+    "chat": "@arturproduct1",
+    "date": "2026-12-07 07:13",
+    "media_version": 1
   }
 }
