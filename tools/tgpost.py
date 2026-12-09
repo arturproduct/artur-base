@@ -60,14 +60,23 @@ def api(method, fields, files=None, fatal=True):
         body += f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"; filename="{fn}"\r\nContent-Type: {ctype}\r\n\r\n'.encode() + data + b"\r\n"
     body += f"--{boundary}--\r\n".encode()
     req = urllib.request.Request(API + method, data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
-    try:
-        with urllib.request.urlopen(req, timeout=180) as r:
-            res = json.load(r)
-    except urllib.error.HTTPError as e:
+    # сбой сети: повторяем только запросы, которые не публикуют новое сообщение (повтор send* мог бы задвоить пост)
+    tries = 1 if method.startswith("send") else 3
+    for attempt in range(tries):
         try:
-            res = json.load(e)
-        except Exception:
-            res = {"ok": False, "description": f"HTTP {e.code}"}
+            with urllib.request.urlopen(req, timeout=180) as r:
+                res = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            try:
+                res = json.load(e)
+            except Exception:
+                res = {"ok": False, "description": f"HTTP {e.code}"}
+            break
+        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
+            res = {"ok": False, "description": f"сбой сети: {e}"}
+            if attempt + 1 < tries:
+                time.sleep(5)
     if not res.get("ok"):
         if fatal:
             raise SystemExit(f"Telegram ответил ошибкой ({method}): {res.get('description')}")
