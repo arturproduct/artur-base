@@ -97,7 +97,13 @@
           "cap": "Ozon, KINHANK MotionX, продавец KINHANK: 439 781 ₽ по данным аналитики"
         }
       ],
-      "links": []
+      "links": [
+        {
+          "t": "Пост в канале",
+          "u": "https://t.me/arturproduct1/404",
+          "kind": "post"
+        }
+      ]
     }
   ],
   "R001": "P004",
@@ -331,7 +337,13 @@
           "cap": "Ozon, аналитика за 30 дней: ActionPi — 2 229 712 ₽, BROWEY — 2 033 531 ₽, Power Time — 1 079 305 ₽. Скрины 16 ноября 2026"
         }
       ],
-      "links": []
+      "links": [
+        {
+          "t": "Пост в канале",
+          "u": "https://t.me/arturproduct1/406",
+          "kind": "post"
+        }
+      ]
     }
   ]
 }
