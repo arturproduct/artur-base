@@ -696,5 +696,15 @@
     "chat": "266040186",
     "date": "2026-12-10 11:33",
     "media_version": 1
+  },
+  "shredder2:main": {
+    "id": "shredder2",
+    "to": "main",
+    "message_id": 407,
+    "url": "https://t.me/arturproduct1/407",
+    "chat": "@arturproduct1",
+    "date": "2026-12-10 11:38",
+    "media_version": 1,
+    "comments_url": "https://t.me/c/2336097706/1000000?thread=458"
   }
 }
