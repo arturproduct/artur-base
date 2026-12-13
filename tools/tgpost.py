@@ -27,7 +27,7 @@
   • заменяет ролик или картинку, если в posts/<id>.json "media_version" больше, чем у вышедшего поста
     (номер поста, просмотры, реакции и комментарии сохраняются, текст и кнопки остаются те же).
 """
-import glob, json, mimetypes, os, sys, time, urllib.error, urllib.request, uuid
+import glob, hmac, json, mimetypes, os, sys, time, urllib.error, urllib.request, uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "posts")
@@ -105,6 +105,38 @@ def post_url(result, chat):
     return f"https://t.me/c/{cid[4:]}/{mid}" if cid.startswith("-100") else ""
 
 
+def test_chat_fingerprint(chat):
+    """Связывает запись превью с получателем, скрывая идентификатор личного чата."""
+    return hmac.digest(TOKEN.encode(), f"artur-post:test:{chat}".encode(), "sha256").hex()
+
+
+def redact_test_receipts(published):
+    """Убирает из публичного журнала адреса личных чатов старых превью."""
+    changed = False
+    for key, rec in published.items():
+        if rec.get("to") != "test" and not key.endswith(":test"):
+            continue
+        if "chat" in rec:
+            chat = rec.pop("chat")
+            if chat and not rec.get("test_chat_fingerprint"):
+                rec["test_chat_fingerprint"] = test_chat_fingerprint(chat)
+            changed = True
+        for field in ("url", "comments_url"):
+            if field in rec:
+                del rec[field]
+                changed = True
+    return changed
+
+
+def receipt_chat(rec, target):
+    if target != "test":
+        return rec.get("chat")
+    chat = CHANNELS["test"]
+    if chat and rec.get("test_chat_fingerprint") == test_chat_fingerprint(chat):
+        return chat
+    return None
+
+
 def media_file(post):
     media = post.get("media", "")
     path = os.path.join(ROOT, media)
@@ -145,7 +177,7 @@ def send(post, target, published=None):
     reply = post.get("reply_to")
     if reply and published:
         prev = published.get(f"{reply}:{target}")
-        if prev:
+        if prev and (target != "test" or receipt_chat(prev, target)):
             fields["reply_parameters"] = {"message_id": prev["message_id"], "allow_sending_without_reply": True}
         else:
             print(f"  ответ: пост «{reply}» в «{target}» не найден, отправляю без ответа")
@@ -164,11 +196,16 @@ def send(post, target, published=None):
             result = api("sendAudio", dict(fields, title="Голосовое (превью)"), {"audio": (os.path.basename(media), data)})
         else:
             raise SystemExit(f"Telegram ответил ошибкой ({method}): {e}")
-    rec = {"message_id": result["message_id"], "url": post_url(result, chat), "chat": chat,
+    rec = {"message_id": result["message_id"],
            "date": time.strftime("%Y-%m-%d %H:%M", time.gmtime(result.get("date", time.time()))),
            "media_version": int(post.get("media_version", 1))}
-    if not rec["url"]:
-        rec.pop("url")  # превью в личку: ссылки на сообщение нет
+    if target == "test":
+        rec["test_chat_fingerprint"] = test_chat_fingerprint(chat)
+    else:
+        rec["chat"] = chat
+        url = post_url(result, chat)
+        if url:
+            rec["url"] = url
     return rec
 
 
@@ -269,9 +306,13 @@ def add_comments(post, rec, thread=None):
 
 # ---------- замена медиа в уже вышедшем посте ----------
 
-def replace_media(post, rec):
+def replace_media(post, rec, target):
     """Меняет ролик или картинку в опубликованном посте, не удаляя его. Текст и кнопки передаются заново,
     иначе Telegram их сотрёт; кнопка комментариев сохраняется."""
+    chat = receipt_chat(rec, target)
+    if not chat:
+        print("  медиа: адрес сообщения для замены не подтверждён")
+        return False
     path, kind, media = media_file(post)
     if kind == "voice":
         print("  медиа: голосовое в вышедшем посте Telegram заменить не даёт")
@@ -282,7 +323,7 @@ def replace_media(post, rec):
     rs = rows(post.get("buttons"))
     if rec.get("comments_url"):
         rs = [[{"text": COMMENTS_TEXT, "url": rec["comments_url"]}]] + rs
-    fields = {"chat_id": rec["chat"], "message_id": rec["message_id"], "media": im,
+    fields = {"chat_id": chat, "message_id": rec["message_id"], "media": im,
               "reply_markup": {"inline_keyboard": rs} if rs else None}
     with open(path, "rb") as f:
         data = f.read()
@@ -314,6 +355,8 @@ def main():
     if os.path.exists(PUB):
         with open(PUB, encoding="utf-8") as f:
             published = json.load(f)
+    if redact_test_receipts(published):
+        save(published)
     files = sorted(p for p in glob.glob(os.path.join(POSTS, "*.json")) if os.path.basename(p) != "published.json")
     done = 0
     for p in files:
@@ -333,7 +376,7 @@ def main():
             # новый ролик или картинка: заменить в вышедшем посте, не отправляя заново
             if int(post.get("media_version", 1)) > int(rec.get("media_version", 1)):
                 print(f"{pid} → {target}: уже опубликован ({where}), заменяю медиа")
-                changed |= replace_media(post, rec)
+                changed |= replace_media(post, rec, target)
             # пост в канале без кнопки комментариев: добавить кнопку
             if target == "main" and not rec.get("comments_url") and post.get("comments") is not False:
                 print(f"{pid} → {target}: уже опубликован ({where}), добавляю кнопку комментариев")

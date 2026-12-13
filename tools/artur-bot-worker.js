@@ -2,15 +2,17 @@
  *  Cloudflare Worker + та же база D1 artur-stats. Один файл, без зависимостей.
  *
  *  POST /tg/webhook          — сюда Telegram присылает сообщения боту
- *  GET  /tg/setup            — один раз подключает вебхук и показывает права бота в чате (повторный вызов ничего не ломает)
- *  GET  /tg/stats?key=…      — сколько людей запросили и получили гайд (?days=7, 0 = всё время)
- *  GET  /tg/mod?key=…        — что удалил и кого забанил антиспам (?days=7)
+ *  POST /tg/setup            — подключает вебхук и показывает права бота в чате
+ *  GET  /tg/stats            — сколько людей запросили и получили гайд (?days=7, 0 = всё время)
+ *  GET  /tg/mod              — что удалил и кого забанил антиспам (?days=7)
  *  GET  /tg/thread?post=N    — номер треда комментариев к посту канала (для tools/tgpost.py)
  *  GET  /health              — проверка, что сервер жив
  *
  *  Настройки (Settings → Variables and Secrets):
  *   BOT_TOKEN       — токен бота @ArturProductBot (секрет)
- *   WEBHOOK_SECRET  — необязательно: ключ для /tg/stats и /tg/mod (секрет). Без него ключ вебхука выводится из BOT_TOKEN
+ *   WEBHOOK_SECRET  — секрет Telegram-вебхука. По умолчанию выводится из BOT_TOKEN
+ *   BOT_ADMIN_SECRET — отдельный секрет для заголовка Authorization: Bearer на /tg/setup, /tg/stats и /tg/mod
+ *   WEBHOOK_URL      — настроенный HTTPS-адрес /tg/webhook, нужен при вызове /tg/setup
  *   CHANNEL         — канал для проверки подписки, по умолчанию @arturproduct1
  *   GUIDE_URL       — ссылка на PDF гайда (каждую новую версию заливать под новым именем — бот запоминает файл по ссылке)
  *   GUIDE_FILENAME  — имя файла, которое увидит читатель (по умолчанию «Гайд_5_товаров_Ozon.pdf»)
@@ -74,7 +76,10 @@ const kbAfter = (env) => ({ inline_keyboard: [
   [{ text: 'Открыть канал', url: CHANNEL_URL }, { text: 'База товаров', url: BASE_URL }],
 ] });
 
-const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' } });
+const json = (o, s = 200, headers = {}) => new Response(JSON.stringify(o), {
+  status: s,
+  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*', ...headers },
+});
 const now = () => Math.floor(Date.now() / 1000);
 const clean = (s, n = 40) => String(s || '').replace(/[^\w\-]/g, '').slice(0, n);
 
@@ -362,10 +367,25 @@ async function signals(env, m, chatId, text, g) {
   return out;
 }
 
-async function reportTo(env) { try { return JSON.parse(await kvGet(env, 'mod_report_to') || '[]'); } catch (e) { return []; } }
+async function reportTo(env) {
+  try {
+    const recipients = JSON.parse(await kvGet(env, 'mod_report_to') || '[]');
+    return Array.isArray(recipients) ? recipients : [];
+  } catch (e) { return []; }
+}
 
 async function report(env, o) {
-  const to = await reportTo(env);
+  const subscribers = await reportTo(env);
+  if (!subscribers.length) return;
+  let admins;
+  try {
+    admins = await tg(env, 'getChatAdministrators', { chat_id: o.chatId });
+  } catch (e) { return; }
+  if (!admins?.ok || !Array.isArray(admins.result)) return;
+  const currentAdmins = new Set(admins.result
+    .filter((member) => isAdminStatus(member) && member.user?.id != null)
+    .map((member) => String(member.user.id)));
+  const to = subscribers.filter((id) => currentAdmins.has(String(id)));
   if (!to.length) return;
   const head = o.action === 'ban' ? '🚫 Забанил' : o.action === 'ban_channel' ? '🚫 Забанил канал' : o.action === 'fail' ? '⚠️ Не смог удалить' : '🗑 Удалил сообщение';
   const text = `🛡 Антиспам · ${o.title || 'чат'}\n${head}: ${o.who}\nПричина: ${o.reason}` + (o.text ? `\n\nТекст: «${o.text.slice(0, 300)}»` : '');
@@ -661,11 +681,27 @@ export default {
       return json({ ok: true }); // Telegram всегда получает 200, иначе будет повторять
     }
 
-    const keyOk = !!env.WEBHOOK_SECRET && url.searchParams.get('key') === env.WEBHOOK_SECRET;
+    const adminMethod = { '/tg/setup': 'POST', '/tg/stats': 'GET', '/tg/mod': 'GET' }[p];
+    if (adminMethod) {
+      if (req.method !== adminMethod) return json({ ok: false, error: 'method not allowed' }, 405, { allow: adminMethod });
+      const adminSecret = env.BOT_ADMIN_SECRET;
+      if (!adminSecret || adminSecret === secret || adminSecret === env.BOT_TOKEN) {
+        return json({ ok: false, error: 'bot admin authentication unavailable' }, 503);
+      }
+      if (req.headers.get('authorization') !== 'Bearer ' + adminSecret) {
+        return json({ ok: false, error: 'unauthorized' }, 401, { 'www-authenticate': 'Bearer' });
+      }
+    }
 
     if (p === '/tg/setup') {
-      if (!secret) return json({ ok: false, error: 'BOT_TOKEN не задан' }, 500);
-      const hook = `${url.origin}/tg/webhook`;
+      if (!env.BOT_TOKEN || !secret) return json({ ok: false, error: 'BOT_TOKEN не задан' }, 500);
+      let webhook;
+      try { webhook = new URL(env.WEBHOOK_URL); } catch (e) {}
+      if (!webhook || webhook.protocol !== 'https:' || webhook.pathname !== '/tg/webhook' ||
+          webhook.username || webhook.password || webhook.search || webhook.hash) {
+        return json({ ok: false, error: 'WEBHOOK_URL должен быть HTTPS-адресом /tg/webhook' }, 500);
+      }
+      const hook = webhook.href;
       const set = await tg(env, 'setWebhook', { url: hook, secret_token: secret, allowed_updates: ['message', 'edited_message', 'callback_query'], drop_pending_updates: false });
       const me = await tg(env, 'getMe', {});
       const member = me.ok ? await tg(env, 'getChatMember', { chat_id: env.CHANNEL || DEF_CHANNEL, user_id: me.result.id }) : {};
@@ -687,14 +723,12 @@ export default {
     }
 
     if (p === '/tg/stats') {
-      if (!keyOk) return json({ ok: false, error: 'wrong key' }, 403);
       if (!env.DB) return json({ ok: false, error: 'no DB binding' }, 500);
       const days = parseInt(url.searchParams.get('days') || '0', 10) || 0;
       return json({ ok: true, ...(await stats(env, days)) });
     }
 
     if (p === '/tg/mod') {
-      if (!keyOk) return json({ ok: false, error: 'wrong key' }, 403);
       if (!env.DB) return json({ ok: false, error: 'no DB binding' }, 500);
       const days = parseInt(url.searchParams.get('days') || '7', 10) || 0;
       return json({ ok: true, ...(await modStats(env, days)) });
