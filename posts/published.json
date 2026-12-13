@@ -3,16 +3,12 @@
     "id": "gpath",
     "to": "test",
     "message_id": 7,
-    "url": "https://t.me/adamasenberg/7",
-    "chat": "266040186",
     "date": "2026-10-14 08:14"
   },
   "baza:test": {
     "id": "baza",
     "to": "test",
     "message_id": 8,
-    "url": "https://t.me/adamasenberg/8",
-    "chat": "266040186",
     "date": "2026-10-15 07:38"
   },
   "baza:main": {
@@ -39,8 +35,6 @@
     "id": "bed",
     "to": "test",
     "message_id": 15,
-    "url": "https://t.me/adamasenberg/15",
-    "chat": "266040186",
     "date": "2026-10-20 06:43",
     "media_version": 1
   },
@@ -58,8 +52,6 @@
     "id": "candle",
     "to": "test",
     "message_id": 16,
-    "url": "https://t.me/adamasenberg/16",
-    "chat": "266040186",
     "date": "2026-10-21 07:10",
     "media_version": 1
   },
@@ -77,8 +69,6 @@
     "id": "candle_voice",
     "to": "test",
     "message_id": 17,
-    "url": "https://t.me/adamasenberg/17",
-    "chat": "266040186",
     "date": "2026-10-21 07:41",
     "media_version": 1
   },
@@ -86,8 +76,6 @@
     "id": "tools3d",
     "to": "test",
     "message_id": 19,
-    "url": "https://t.me/adamasenberg/19",
-    "chat": "266040186",
     "date": "2026-10-22 10:21",
     "media_version": 1
   },
@@ -105,8 +93,6 @@
     "id": "meter",
     "to": "test",
     "message_id": 21,
-    "url": "https://t.me/adamasenberg/21",
-    "chat": "266040186",
     "date": "2026-10-23 09:20",
     "media_version": 1
   },
@@ -124,8 +110,6 @@
     "id": "gymlamp",
     "to": "test",
     "message_id": 22,
-    "url": "https://t.me/adamasenberg/22",
-    "chat": "266040186",
     "date": "2026-10-26 06:14",
     "media_version": 1
   },
@@ -143,8 +127,6 @@
     "id": "helmets",
     "to": "test",
     "message_id": 23,
-    "url": "https://t.me/adamasenberg/23",
-    "chat": "266040186",
     "date": "2026-10-27 06:45",
     "media_version": 1
   },
@@ -162,8 +144,6 @@
     "id": "blanket",
     "to": "test",
     "message_id": 25,
-    "url": "https://t.me/adamasenberg/25",
-    "chat": "266040186",
     "date": "2026-10-28 06:45",
     "media_version": 1
   },
@@ -181,8 +161,6 @@
     "id": "glowmate",
     "to": "test",
     "message_id": 26,
-    "url": "https://t.me/adamasenberg/26",
-    "chat": "266040186",
     "date": "2026-10-29 06:31",
     "media_version": 1
   },
@@ -200,8 +178,6 @@
     "id": "mwshelf",
     "to": "test",
     "message_id": 27,
-    "url": "https://t.me/adamasenberg/27",
-    "chat": "266040186",
     "date": "2026-10-30 06:25",
     "media_version": 1
   },
@@ -219,8 +195,6 @@
     "id": "stickerprint",
     "to": "test",
     "message_id": 28,
-    "url": "https://t.me/adamasenberg/28",
-    "chat": "266040186",
     "date": "2026-11-03 08:12",
     "media_version": 1
   },
@@ -238,8 +212,6 @@
     "id": "pillow",
     "to": "test",
     "message_id": 29,
-    "url": "https://t.me/adamasenberg/29",
-    "chat": "266040186",
     "date": "2026-11-04 05:56",
     "media_version": 1
   },
@@ -257,8 +229,6 @@
     "id": "demo_mwshelf",
     "to": "test",
     "message_id": 30,
-    "url": "https://t.me/adamasenberg/30",
-    "chat": "266040186",
     "date": "2026-11-04 10:54",
     "media_version": 1
   },
@@ -266,8 +236,6 @@
     "id": "demo_mwshelf2",
     "to": "test",
     "message_id": 31,
-    "url": "https://t.me/adamasenberg/31",
-    "chat": "266040186",
     "date": "2026-11-04 10:57",
     "media_version": 1
   },
@@ -275,8 +243,6 @@
     "id": "demo_mwshelf4",
     "to": "test",
     "message_id": 32,
-    "url": "https://t.me/adamasenberg/32",
-    "chat": "266040186",
     "date": "2026-11-04 11:04",
     "media_version": 1
   },
@@ -284,8 +250,6 @@
     "id": "massagehead",
     "to": "test",
     "message_id": 33,
-    "url": "https://t.me/adamasenberg/33",
-    "chat": "266040186",
     "date": "2026-11-05 07:10",
     "media_version": 1
   },
@@ -303,8 +267,6 @@
     "id": "powerstrip",
     "to": "test",
     "message_id": 34,
-    "url": "https://t.me/adamasenberg/34",
-    "chat": "266040186",
     "date": "2026-11-06 13:58",
     "media_version": 1
   },
@@ -322,8 +284,6 @@
     "id": "naturecraft",
     "to": "test",
     "message_id": 36,
-    "url": "https://t.me/adamasenberg/36",
-    "chat": "266040186",
     "date": "2026-11-09 06:16",
     "media_version": 1
   },
@@ -341,8 +301,6 @@
     "id": "brakelight",
     "to": "test",
     "message_id": 40,
-    "url": "https://t.me/adamasenberg/40",
-    "chat": "266040186",
     "date": "2026-11-10 08:57",
     "media_version": 1
   },
@@ -360,8 +318,6 @@
     "id": "dexcamera",
     "to": "test",
     "message_id": 45,
-    "url": "https://t.me/adamasenberg/45",
-    "chat": "266040186",
     "date": "2026-11-11 07:21",
     "media_version": 1
   },
@@ -379,8 +335,6 @@
     "id": "aitoys",
     "to": "test",
     "message_id": 46,
-    "url": "https://t.me/adamasenberg/46",
-    "chat": "266040186",
     "date": "2026-11-12 07:30",
     "media_version": 1
   },
@@ -398,8 +352,6 @@
     "id": "pliers",
     "to": "test",
     "message_id": 49,
-    "url": "https://t.me/adamasenberg/49",
-    "chat": "266040186",
     "date": "2026-11-13 07:57",
     "media_version": 1
   },
@@ -407,8 +359,6 @@
     "id": "bodymask",
     "to": "test",
     "message_id": 50,
-    "url": "https://t.me/adamasenberg/50",
-    "chat": "266040186",
     "date": "2026-11-13 08:08",
     "media_version": 1
   },
@@ -426,8 +376,6 @@
     "id": "tdmneo",
     "to": "test",
     "message_id": 52,
-    "url": "https://t.me/adamasenberg/52",
-    "chat": "266040186",
     "date": "2026-11-15 18:13",
     "media_version": 1
   },
@@ -445,8 +393,6 @@
     "id": "maktart",
     "to": "test",
     "message_id": 54,
-    "url": "https://t.me/adamasenberg/54",
-    "chat": "266040186",
     "date": "2026-11-16 17:04",
     "media_version": 1
   },
@@ -464,8 +410,6 @@
     "id": "onail",
     "to": "test",
     "message_id": 56,
-    "url": "https://t.me/adamasenberg/56",
-    "chat": "266040186",
     "date": "2026-11-18 07:13",
     "media_version": 1
   },
@@ -483,8 +427,6 @@
     "id": "wrapcutter",
     "to": "test",
     "message_id": 57,
-    "url": "https://t.me/adamasenberg/57",
-    "chat": "266040186",
     "date": "2026-11-18 20:29",
     "media_version": 1
   },
@@ -502,8 +444,6 @@
     "id": "holder2",
     "to": "test",
     "message_id": 60,
-    "url": "https://t.me/adamasenberg/60",
-    "chat": "266040186",
     "date": "2026-11-19 18:13",
     "media_version": 1
   },
@@ -521,8 +461,6 @@
     "id": "cheatpen",
     "to": "test",
     "message_id": 69,
-    "url": "https://t.me/adamasenberg/69",
-    "chat": "266040186",
     "date": "2026-11-23 06:45",
     "media_version": 1
   },
@@ -540,8 +478,6 @@
     "id": "charger2",
     "to": "test",
     "message_id": 73,
-    "url": "https://t.me/adamasenberg/73",
-    "chat": "266040186",
     "date": "2026-11-24 07:15",
     "media_version": 1
   },
@@ -559,8 +495,6 @@
     "id": "velix",
     "to": "test",
     "message_id": 74,
-    "url": "https://t.me/adamasenberg/74",
-    "chat": "266040186",
     "date": "2026-11-25 07:46",
     "media_version": 1
   },
@@ -578,8 +512,6 @@
     "id": "projector2",
     "to": "test",
     "message_id": 77,
-    "url": "https://t.me/adamasenberg/77",
-    "chat": "266040186",
     "date": "2026-11-26 07:18",
     "media_version": 1
   },
@@ -597,8 +529,6 @@
     "id": "autovox",
     "to": "test",
     "message_id": 78,
-    "url": "https://t.me/adamasenberg/78",
-    "chat": "266040186",
     "date": "2026-11-27 07:07",
     "media_version": 1
   },
@@ -616,8 +546,6 @@
     "id": "solar2",
     "to": "test",
     "message_id": 79,
-    "url": "https://t.me/adamasenberg/79",
-    "chat": "266040186",
     "date": "2026-11-28 16:14",
     "media_version": 1
   },
@@ -635,8 +563,6 @@
     "id": "chompshop",
     "to": "test",
     "message_id": 80,
-    "url": "https://t.me/adamasenberg/80",
-    "chat": "266040186",
     "date": "2026-12-02 05:59",
     "media_version": 1
   },
@@ -654,8 +580,6 @@
     "id": "station2",
     "to": "test",
     "message_id": 87,
-    "url": "https://t.me/adamasenberg/87",
-    "chat": "266040186",
     "date": "2026-12-07 06:26",
     "media_version": 1
   },
@@ -663,8 +587,6 @@
     "id": "nex3",
     "to": "test",
     "message_id": 88,
-    "url": "https://t.me/adamasenberg/88",
-    "chat": "266040186",
     "date": "2026-12-07 07:12",
     "media_version": 1
   },
@@ -692,8 +614,6 @@
     "id": "shredder2",
     "to": "test",
     "message_id": 93,
-    "url": "https://t.me/adamasenberg/93",
-    "chat": "266040186",
     "date": "2026-12-10 11:33",
     "media_version": 1
   },
