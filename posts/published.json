@@ -353,8 +353,9 @@
     "to": "test",
     "message_id": 115,
     "date": "2026-12-21 06:47",
-    "media_version": 2,
-    "test_chat_fingerprint": "61606a3f9351baf60e330a0803e513a48dd41d06af1cce00a1d95601a977f70e"
+    "media_version": 3,
+    "test_chat_fingerprint": "61606a3f9351baf60e330a0803e513a48dd41d06af1cce00a1d95601a977f70e",
+    "media_updated": "2026-12-21 07:07"
   },
   "bodymask:test": {
     "id": "bodymask",
