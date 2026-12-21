@@ -672,5 +672,15 @@
     "chat": "@arturproduct1",
     "url": "https://t.me/arturproduct1/410",
     "comments_url": "https://t.me/c/2336097706/1000000?thread=464"
+  },
+  "pliers:main": {
+    "id": "pliers",
+    "to": "main",
+    "message_id": 413,
+    "date": "2026-12-21 08:00",
+    "media_version": 3,
+    "chat": "@arturproduct1",
+    "url": "https://t.me/arturproduct1/413",
+    "comments_url": "https://t.me/c/2336097706/1000000?thread=466"
   }
 }
