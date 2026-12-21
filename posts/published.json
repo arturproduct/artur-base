@@ -351,9 +351,10 @@
   "pliers:test": {
     "id": "pliers",
     "to": "test",
-    "message_id": 49,
-    "date": "2026-11-13 07:57",
-    "media_version": 1
+    "message_id": 115,
+    "date": "2026-12-21 06:47",
+    "media_version": 2,
+    "test_chat_fingerprint": "61606a3f9351baf60e330a0803e513a48dd41d06af1cce00a1d95601a977f70e"
   },
   "bodymask:test": {
     "id": "bodymask",
